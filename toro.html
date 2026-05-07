@@ -1,0 +1,570 @@
+Aquí tienes el código HTML/CSS/JS completo para una cafetería temática de arte con estética cálida, bohemia y altamente visual.
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Arte & Café | Galería Bohemia</title>
+    <!-- Fuentes con alma artística -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf6f0;
+            font-family: 'Inter', sans-serif;
+            color: #2c241a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Texturas acuarela / pinceladas de fondo */
+        .watercolor-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 30%, rgba(210, 170, 120, 0.08) 2%, transparent 2.5%),
+                              radial-gradient(circle at 75% 65%, rgba(160, 110, 70, 0.05) 1.5%, transparent 2%);
+            background-size: 55px 55px, 40px 40px;
+            pointer-events: none;
+            z-index: -2;
+        }
+        
+        .paint-stroke {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 40%, rgba(235, 200, 150, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Cursor personalizado artístico (pincel) */
+        .custom-cursor {
+            width: 28px;
+            height: 28px;
+            background: rgba(185, 125, 75, 0.25);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+            border: 1.5px solid #c27e4a;
+            transition: transform 0.12s ease;
+        }
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            background: #b45f2b;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: 0.05s linear;
+        }
+
+        /* Header acogedor */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 246, 240, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(150, 100, 60, 0.2);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            color: #784e2e;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #4c3622;
+            font-weight: 400;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: #bc7a44; }
+
+        /* Hero cinematográfico */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 5%;
+        }
+        .hero-media {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.55) sepia(0.15) contrast(1.1);
+        }
+        .hero-content {
+            max-width: 800px;
+            animation: softRise 1.2s ease-out;
+        }
+        @keyframes softRise {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 400;
+            color: #fff3e4;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #faeedf;
+            margin-bottom: 2rem;
+        }
+        .btn-art {
+            background: rgba(200, 140, 80, 0.85);
+            border: none;
+            padding: 12px 32px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 40px;
+            color: #2c1c0e;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: 0.25s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-art:hover {
+            background: #c27e4a;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        section {
+            padding: 90px 5%;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: #37271b;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 2px;
+            background: #b87a48;
+            display: block;
+            margin: 12px auto 0;
+        }
+
+        /* Menú de café artesanal */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .menu-card {
+            background: rgba(255, 245, 235, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 1.6rem;
+            transition: all 0.35s;
+            border: 1px solid rgba(180, 120, 70, 0.2);
+            text-align: center;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: #c9824b;
+            box-shadow: 0 20px 25px -15px rgba(0,0,0,0.2);
+        }
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 28px;
+            margin-bottom: 1rem;
+        }
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Galería de arte estilo museo digital */
+        .art-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+        .art-piece {
+            border-radius: 28px;
+            overflow: hidden;
+            background: #fef3e8;
+            transition: 0.3s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .art-piece img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .art-piece:hover img {
+            transform: scale(1.03);
+        }
+        .art-info {
+            padding: 1rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* Eventos creativos */
+        .events-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+        }
+        .event-card {
+            background: rgba(250, 240, 225, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            width: 280px;
+            padding: 1.6rem;
+            transition: 0.2s;
+            border: 1px solid #e0c8b0;
+        }
+
+        /* Artistas emergentes: espacio inmersivo */
+        .artists-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+        }
+        .artist-card {
+            background: #fffaf2;
+            border-radius: 48px;
+            width: 280px;
+            text-align: center;
+            padding: 1.8rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+        .artist-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #cf9f6e;
+        }
+
+        /* partículas suaves */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        footer {
+            background: #2c241a;
+            color: #e7dac8;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 780px) {
+            .nav-links { display: none; }
+            .header { justify-content: center; }
+        }
+        .btn-small {
+            background: #d6a16d;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: white;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="watercolor-bg"></div>
+<div class="paint-stroke"></div>
+<canvas id="particles-canvas"></canvas>
+<div class="custom-cursor"></div>
+<div class="cursor-dot"></div>
+
+<header class="header">
+    <div class="logo">◈ Arte & Café ◈</div>
+    <div class="nav-links">
+        <a href="#home">INICIO</a>
+        <a href="#menu">MENÚ</a>
+        <a href="#galeria">GALERÍA</a>
+        <a href="#eventos">EVENTOS</a>
+        <a href="#artistas">ARTISTAS</a>
+    </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <video autoplay muted loop playsinline class="hero-media">
+        <source src="https://videos.pexels.com/video-files/4387908/4387908-uhd_2732_1440_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1>Donde el café se convierte en arte</h1>
+        <p>Un espacio para crear, imaginar y conectar · Café, pintura y comunidad bohemia</p>
+        <button class="btn-art" id="exploreBtn">Explorar el café <i class="fas fa-paintbrush"></i></button>
+    </div>
+</section>
+
+<!-- Menú Delicias Artesanales -->
+<section id="menu">
+    <h2 class="section-title">Menú Creativo</h2>
+    <div class="menu-grid" id="menuContainer"></div>
+</section>
+
+<!-- Galería de arte (museo digital) -->
+<section id="galeria">
+    <h2 class="section-title">Galería Contemporánea</h2>
+    <div class="art-gallery" id="artGallery"></div>
+</section>
+
+<!-- Eventos creativos actualizados -->
+<section id="eventos">
+    <h2 class="section-title">Próximos encuentros</h2>
+    <div class="events-flex" id="eventsList"></div>
+</section>
+
+<!-- Artistas emergentes -->
+<section id="artistas">
+    <h2 class="section-title">Artistas en residencia</h2>
+    <div class="artists-grid" id="artistsGrid"></div>
+</section>
+
+<footer>
+    <p><i class="fas fa-feather-alt"></i> Café con alma · Donde la creatividad se sirve en taza</p>
+</footer>
+
+<script>
+    // ---------- PARTÍCULAS SUAVES (polvo de acuarela) ----------
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function initParticles() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        particles = [];
+        for(let i=0; i<100; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.5 + 1,
+                alpha: Math.random() * 0.2 + 0.1,
+                speedX: (Math.random() - 0.5) * 0.2,
+                speedY: (Math.random() - 0.5) * 0.1,
+                color: `rgba(160, 100, 55, ${Math.random() * 0.2})`
+            });
+        }
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for(let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            p.x += p.speedX;
+            p.y += p.speedY;
+            if(p.x < -10) p.x = width + 10;
+            if(p.x > width + 10) p.x = -10;
+            if(p.y < -10) p.y = height + 10;
+            if(p.y > height + 10) p.y = -10;
+        }
+        requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', () => {
+        initParticles();
+    });
+    initParticles();
+    drawParticles();
+
+    // ----- CURSOR ARTÍSTICO -----
+    const cursor = document.querySelector('.custom-cursor');
+    const dot = document.querySelector('.cursor-dot');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 14}px)`;
+        dot.style.transform = `translate(${e.clientX - 2.5}px, ${e.clientY - 2.5}px)`;
+    });
+    const interactiveEls = document.querySelectorAll('.btn-art, .menu-card, .art-piece, .event-card, .artist-card, .btn-small');
+    interactiveEls.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = `scale(1.6)`;
+            cursor.style.background = 'rgba(200, 130, 70, 0.45)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = `scale(1)`;
+            cursor.style.background = 'rgba(185, 125, 75, 0.25)';
+        });
+    });
+    if(/Mobi|Android/i.test(navigator.userAgent)){
+        cursor.style.display = 'none';
+        dot.style.display = 'none';
+    }
+
+    // ----- MENÚ DE CAFÉ CON TARJETAS ELEGANTES -----
+    const menuItems = [
+        { name: "Latte Art Flor", desc: "Café con leche y arte latte personalizado", price: "$5.200", img: "https://picsum.photos/id/225/400/280" },
+        { name: "Capuchino Bohemio", desc: "Con notas de canela y cacao orgánico", price: "$4.800", img: "https://picsum.photos/id/176/400/280" },
+        { name: "Té de Jazmín & Miel", desc: "Infusión artesanal, toque floral", price: "$4.200", img: "https://picsum.photos/id/169/400/280" },
+        { name: "Tarta de Naranja & Almendra", desc: "Postre casero, textura húmeda", price: "$5.500", img: "https://picsum.photos/id/108/400/280" },
+        { name: "Croissant de Matcha", desc: "Hojaldre relleno de crema matcha", price: "$4.900", img: "https://picsum.photos/id/65/400/280" },
+        { name: "Moka Especia", desc: "Chocolate, café y un toque de cayena", price: "$5.700", img: "https://picsum.photos/id/79/400/280" }
+    ];
+    const menuContainer = document.getElementById('menuContainer');
+    menuItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <strong style="color:#b45f2b;">${item.price}</strong>
+        `;
+        menuContainer.appendChild(card);
+    });
+
+    // ----- GALERÍA DE ARTE (obras locales) -----
+    const artworks = [
+        { title: "Melodía en terracota", artist: "Laura M.", img: "https://picsum.photos/id/96/400/300" },
+        { title: "Taza de sueños", artist: "Diego R.", img: "https://picsum.photos/id/20/400/300" },
+        { title: "Rincón bohemio", artist: "Sofía P.", img: "https://picsum.photos/id/169/400/300" },
+        { title: "Naturaleza abstracta", artist: "Mateo C.", img: "https://picsum.photos/id/127/400/300" },
+    ];
+    const artGallery = document.getElementById('artGallery');
+    artworks.forEach(art => {
+        const div = document.createElement('div');
+        div.className = 'art-piece';
+        div.innerHTML = `<img src="${art.img}" alt="obra"><div class="art-info"><strong>${art.title}</strong><br>${art.artist}</div>`;
+        artGallery.appendChild(div);
+    });
+
+    // ----- EVENTOS CREATIVOS ACTUALIZADOS (dinámico)-----
+    const events = [
+        { title: "Noche de Pintura Libre", date: "Vie 25 Oct · 19:00", desc: "Trae tu lienzo, música y vino. Materiales incluidos." },
+        { title: "Micrófono Abierto Poesía", date: "Sáb 26 Oct · 20:30", desc: "Comparte tus versos, micrófono abierto." },
+        { title: "Taller de Acuarela", date: "Dom 27 Oct · 11:00", desc: "Aprende técnicas con artista local." },
+        { title: "Jazz en Vivo & Café", date: "Mié 30 Oct · 21:00", desc: "Trío de jazz fusión + coctel de autor." },
+    ];
+    const eventsList = document.getElementById('eventsList');
+    events.forEach(ev => {
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.innerHTML = `<i class="fas fa-palette" style="font-size: 1.8rem; color:#b3652a;"></i><h3>${ev.title}</h3><p>${ev.date}</p><small>${ev.desc}</small><br><button class="btn-small" onclick="alert('✨ Reserva tu lugar: info@artecafe.club')">Interesado</button>`;
+        eventsList.appendChild(card);
+    });
+
+    // ----- ARTISTAS EMERGENTES (perfiles) -----
+    const artists = [
+        { name: "Clara Morales", style: "Pintura expresionista", obra: "Serie 'Café y Tinta'", img: "https://randomuser.me/api/portraits/women/65.jpg" },
+        { name: "Julián Herrera", style: "Ilustración digital", obra: "Universos oníricos", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { name: "Valentina Ríos", style: "Fotografía analógica", obra: "Retratos de barrio", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+    ];
+    const artistsGrid = document.getElementById('artistsGrid');
+    artists.forEach(art => {
+        const card = document.createElement('div');
+        card.className = 'artist-card';
+        card.innerHTML = `<img src="${art.img}" alt="${art.name}"><h3>${art.name}</h3><p>${art.style}</p><small><i class="fas fa-paintbrush"></i> ${art.obra}</small>`;
+        artistsGrid.appendChild(card);
+    });
+
+    // Botón explorar con scroll suave
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Efecto Parallax suave en hero (sensación cinematográfica)
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const heroVideo = document.querySelector('.hero-media');
+        if(heroVideo) heroVideo.style.transform = `translateY(${scrolled * 0.12}px)`;
+        const watercolor = document.querySelector('.watercolor-bg');
+        if(watercolor) watercolor.style.transform = `translateY(${scrolled * 0.05}px)`;
+    });
+
+    // Animaciones interactivas adicionales en galería y menú (efecto glow sutil)
+    const style = document.createElement('style');
+    style.textContent = `
+        .menu-card, .art-piece, .event-card, .artist-card { transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .btn-small:hover { background: #aa6236; transform: scale(0.97);}
+    `;
+    document.head.appendChild(style);
+
+    // Pequeño sonido simbólico no intrusivo, solo experiencia visual: ya
+    // Ajuste para que ningún elemento esté sobre partículas
+    console.log("Bienvenido a Café Galería — La creatividad fluye");
+    
+    // Crear un efecto de "pincelada" al hacer clic en cualquier imagen de galería (notificación artística)
+    const artPieces = document.querySelectorAll('.art-piece');
+    artPieces.forEach(piece => {
+        piece.addEventListener('click', () => {
+            const notif = document.createElement('div');
+            notif.innerText = '🎨 Obra expuesta en nuestra galería digital';
+            notif.style.position = 'fixed';
+            notif.style.bottom = '25px';
+            notif.style.left = '25px';
+            notif.style.backgroundColor = '#2c241a';
+            notif.style.color = '#e6cfb5';
+            notif.style.padding = '8px 18px';
+            notif.style.borderRadius = '40px';
+            notif.style.fontSize = '0.8rem';
+            notif.style.zIndex = '999';
+            notif.style.fontFamily = 'Inter';
+            notif.style.backdropFilter = 'blur(4px)';
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2000);
+        });
+    });
+</script>
+</body>
+</html>
+```
